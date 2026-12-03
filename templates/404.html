@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Страница не найдена — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+
+<section class="error-page">
+    <div class="container">
+        <div class="error-content">
+            <div class="error-code">404</div>
+            <h1>Страница не найдена</h1>
+            <p>Возможно, страница была удалена, переименована или вы ошиблись в адресе.</p>
+            <div class="error-actions">
+                <a href="{% url 'core:home' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-house"></i> На главную
+                </a>
+                <a href="{% url 'services:list' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-tools"></i> Все услуги
+                </a>
+            </div>
+            <div class="error-hint">
+                <p>Или свяжитесь с нами:</p>
+                <a href="tel:{{ site_settings.phone }}" class="error-phone">
+                    <i class="bi bi-telephone-fill"></i> {{ site_settings.phone }}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

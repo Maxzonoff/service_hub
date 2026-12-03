@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Ошибка сервера — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+
+<section class="error-page">
+    <div class="container">
+        <div class="error-content">
+            <div class="error-code">500</div>
+            <h1>Что-то пошло не так</h1>
+            <p>На сервере произошла ошибка. Мы уже знаем о проблеме и скоро её исправим.</p>
+            <div class="error-actions">
+                <a href="{% url 'core:home' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-arrow-clockwise"></i> Попробовать снова
+                </a>
+                <a href="tel:{{ site_settings.phone }}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-telephone"></i> Позвонить нам
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
